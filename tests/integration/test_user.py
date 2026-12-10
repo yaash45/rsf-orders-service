@@ -62,6 +62,12 @@ def test_basic_user_api(test_app: TestClient):
         # save ids to test querying by user id
         user_id_map[response_content["id"]] = response_content
 
+    response = test_app.get("/v0/users")
+    assert response.status_code == status.HTTP_200_OK, response.text
+    users = response.json()
+    assert len(users) == len(user_id_map)
+    assert {user["id"]: user for user in users} == user_id_map
+
     # query existing user by email
     response = test_app.get("/v0/users?email=max.v@redbull.com")
     assert response.status_code == status.HTTP_200_OK
