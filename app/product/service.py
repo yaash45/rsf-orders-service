@@ -21,10 +21,6 @@ class ProductService:
 
     port: ProductPort
 
-    @classmethod
-    def instance(cls, port: ProductPort) -> "ProductService":
-        return cls(port=port)
-
     def get_product(self, product_id: UUID) -> ProductPublic | None:
         """
         Retrieves a product by its ID.

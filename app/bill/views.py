@@ -1,4 +1,3 @@
-from collections.abc import Iterator
 from typing import Annotated
 
 from fastapi import Depends
@@ -13,14 +12,10 @@ from app.db import get_db
 router_v0 = APIRouter(prefix="/v0")
 
 
-def get_bill_service(db: Annotated[Session, Depends(get_db)]) -> Iterator[BillService]:
-    """
-    Returns a BillService instance using the provided database session.
-
-    The BillService instance is used to encapsulate database operations
-    related to bills.
-    """
-    yield BillService.instance(port=BillSqlAdapter(db))
+def get_bill_service(
+    db: Annotated[Session, Depends(get_db)],
+) -> BillService:
+    return BillService(port=BillSqlAdapter(db=db))
 
 
 @router_v0.post("/bills/")

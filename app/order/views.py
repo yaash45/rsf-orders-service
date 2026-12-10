@@ -1,4 +1,3 @@
-from collections.abc import Iterator
 from typing import Annotated
 from uuid import UUID
 
@@ -14,14 +13,10 @@ from app.order.service import OrderService
 router_v0 = APIRouter(prefix="/v0")
 
 
-def get_order_service(db: Annotated[Session, Depends(get_db)]) -> Iterator:
-    """
-    Returns an instance of OrderService that can be used to interact with the database.
-
-    The OrderService instance is used to encapsulate database operations
-    related to orders.
-    """
-    yield OrderService.instance(port=OrderSqlAdapter(db))
+def get_order_service(
+    db: Annotated[Session, Depends(get_db)],
+) -> OrderService:
+    return OrderService(port=OrderSqlAdapter(db=db))
 
 
 @router_v0.get(
