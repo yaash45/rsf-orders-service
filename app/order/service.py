@@ -2,22 +2,17 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from uuid import UUID
 
-from app.core.service import BaseService
 from app.order.domain.models import OrderCreate, OrderPublic, OrderUpdateItems
 from app.order.domain.port import OrderPort
 
 
 @dataclass
-class OrderService(BaseService):
+class OrderService:
     """
     Service for handling orders
     """
 
     port: OrderPort
-
-    @classmethod
-    def instance(cls, port: OrderPort) -> "OrderService":
-        return cls(port=port)
 
     def get_order_by_id(self, order_id: UUID) -> OrderPublic | None:
         """
