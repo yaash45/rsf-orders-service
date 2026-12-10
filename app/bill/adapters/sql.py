@@ -62,11 +62,14 @@ class BillSqlAdapter(BillPort):
             modified=new_bill.modified,
             amount=new_bill.amount,
             currency=new_bill.currency,
-            image_url=new_bill.image_url or None,
+            image_url=str(new_bill.image_url)
+            if new_bill.image_url is not None
+            else None,
             paid=new_bill.paid,
             order_id=new_bill.order_id,
         )
 
         self.db.add(db_bill)
+        self.db.commit()
 
         return new_bill
