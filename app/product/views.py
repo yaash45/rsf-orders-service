@@ -1,4 +1,3 @@
-from collections.abc import Iterator
 from typing import Annotated
 from uuid import UUID
 
@@ -21,13 +20,8 @@ router_v0 = APIRouter(prefix="/v0")
 
 def get_product_service(
     db: Annotated[Session, Depends(get_db)],
-) -> Iterator[ProductService]:
-    """
-    Returns an instance of ProductService that can be used to interact with the database.
-
-    Yields an instance of ProductService that is bound to the provided database session.
-    """
-    yield ProductService.instance(port=ProductSqlAdapter(db))
+) -> ProductService:
+    return ProductService(port=ProductSqlAdapter(db=db))
 
 
 @router_v0.get(
