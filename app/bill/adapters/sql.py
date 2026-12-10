@@ -9,7 +9,7 @@ from app.db import BaseSchema
 
 if TYPE_CHECKING:
     from app.order.adapters.sql import Order
-    from app.payment.schemas import Payment
+    from app.payment.adapters.sql import Payment
 
 from dataclasses import dataclass
 
