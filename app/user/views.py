@@ -1,4 +1,3 @@
-from collections.abc import Iterator
 from typing import Annotated
 from uuid import UUID
 
@@ -15,11 +14,10 @@ from app.user.service import UserService
 router_v0 = APIRouter(prefix="/v0")
 
 
-def get_user_service(db: Annotated[Session, Depends(get_db)]) -> Iterator[UserService]:
-    """
-    Gets an instance of the UserService with the Sql-backed user adapter
-    """
-    yield UserService.instance(UserSqlAdapter(db=db))
+def get_user_service(
+    db: Annotated[Session, Depends(get_db)],
+) -> UserService:
+    return UserService(port=UserSqlAdapter(db=db))
 
 
 @router_v0.get("/users")

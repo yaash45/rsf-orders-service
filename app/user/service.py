@@ -14,14 +14,6 @@ class UserService:
 
     port: UserPort
 
-    @classmethod
-    def instance(cls, port: UserPort) -> "UserService":
-        """
-        Construct a new instance of the UserService from
-        an object that satisfies the UserPort protocol
-        """
-        return cls(port)
-
     def get_all_users(self) -> list[UserPublic]:
         """
         Gets all the users registered in the system
